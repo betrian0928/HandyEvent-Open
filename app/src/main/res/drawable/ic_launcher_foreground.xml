@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Strong silhouette: event lens + HandyEvent H monogram. -->
+    <path android:fillColor="#66030914" android:pathData="M54,20 a34,34 0 1,0 0,68 a34,34 0 1,0 0,-68" />
+    <path android:fillColor="#00000000" android:strokeColor="#2ADDF5" android:strokeWidth="4" android:pathData="M28,54 a26,26 0 1,0 52,0 a26,26 0 1,0 -52,0" />
+    <path android:fillColor="#182ADDF5" android:strokeColor="#99B9F6FF" android:strokeWidth="1.5" android:pathData="M36,54 a18,18 0 1,0 36,0 a18,18 0 1,0 -36,0" />
+    <path android:fillColor="#F4FCFF" android:pathData="M42,41 H48 V51 H60 V41 H66 V67 H60 V57 H48 V67 H42 Z" />
+    <!-- Sparse event trail stays crisp at launcher and notification sizes. -->
+    <path android:fillColor="#FFFFFF" android:pathData="M26,30 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
+    <path android:fillColor="#56E3CA" android:pathData="M75,26 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
+    <path android:fillColor="#2ADDF5" android:pathData="M81,65 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
+    <path android:fillColor="#B9F6FF" android:pathData="M25,76 a2.5,2.5 0 1,0 5,0 a2.5,2.5 0 1,0 -5,0" />
+    <path android:fillColor="#802ADDF5" android:pathData="M18,46 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0" />
+    <path android:fillColor="#80FFFFFF" android:pathData="M72,84 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0" />
+</vector>

@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/surface_0">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbarStereo"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@drawable/bg_topbar_gradient"
+        app:navigationIcon="@drawable/ic_back"
+        app:title="RGB + Event 联合标定"
+        app:titleTextColor="@color/text_primary" />
+
+    <!-- 双相机预览 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal"
+        android:padding="8dp">
+
+        <!-- 事件画面 -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/HandyCard"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="#000">
+
+                <ImageView
+                    android:id="@+id/ivEventPreviewStereo"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitCenter"
+                    android:background="#000"
+                    android:contentDescription="事件累积帧" />
+
+                <com.example.handyevent.CornerOverlayView
+                    android:id="@+id/overlayEventStereo"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+                <TextView
+                    android:id="@+id/tvEventBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|start"
+                    android:layout_margin="8dp"
+                    android:background="#CC000000"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="4dp"
+                    android:fontFamily="monospace"
+                    android:textSize="10sp"
+                    android:textColor="#00D4FF"
+                    android:text="EVENT ─" />
+            </FrameLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- RGB 画面 -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/HandyCard"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:layout_marginStart="4dp">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="#000">
+
+                <androidx.camera.view.PreviewView
+                    android:id="@+id/previewRgbStereo"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+                <com.example.handyevent.CornerOverlayView
+                    android:id="@+id/overlayRgbStereo"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+                <TextView
+                    android:id="@+id/tvRgbBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top|start"
+                    android:layout_margin="8dp"
+                    android:background="#CC000000"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="4dp"
+                    android:fontFamily="monospace"
+                    android:textSize="10sp"
+                    android:textColor="#FFC107"
+                    android:text="RGB ─" />
+            </FrameLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+
+    <!-- 共视提示条 -->
+    <TextView
+        android:id="@+id/tvCommonBadge"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginTop="2dp"
+        android:gravity="center"
+        android:padding="4dp"
+        android:background="#CC000000"
+        android:fontFamily="monospace"
+        android:textSize="11sp"
+        android:textColor="#B0B0B0"
+        android:text="共视角点: 0 / 24（需 ≥8 才能采集）" />
+
+    <!-- 缩略图条 -->
+    <com.google.android.material.card.MaterialCardView
+        style="@style/HandyCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginTop="6dp">
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:id="@+id/stereoThumbStrip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="6dp"
+                android:minHeight="80dp"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/tvNoStereoHint"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="14dp"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp"
+                    android:text="尚未采集姿态 — 两个相机都检测到 Charuco 时采集按钮亮起" />
+            </LinearLayout>
+        </HorizontalScrollView>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- 控制面板 -->
+    <com.google.android.material.card.MaterialCardView
+        style="@style/HandyCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="8dp">
+
+                <TextView
+                    android:id="@+id/tvStereoProgress"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:text="进度: 0/12 · 事件内参未加载" />
+
+                <TextView
+                    android:id="@+id/tvStereoRms"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:textColor="#00D4FF"
+                    android:textSize="12sp"
+                    android:text="RMS: —" />
+            </LinearLayout>
+
+            <!-- 操作行：重置 / 采集 / 自动 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnStereoReset"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    android:text="重置"
+                    android:textSize="13sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnStereoCapture"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="2"
+                    android:layout_marginHorizontal="6dp"
+                    android:text="采集"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:enabled="false" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switchStereoAuto"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="6dp"
+                    android:text="自动"
+                    android:textColor="@color/text_primary"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- 结果行：求解 / 保存 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnStereoSolve"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:text="求解（再拍 12 张）"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:backgroundTint="#00D4FF"
+                    android:textColor="#000000"
+                    android:enabled="false" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnStereoSave"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    android:text="保存"
+                    android:textSize="14sp"
+                    android:enabled="false" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+</LinearLayout>

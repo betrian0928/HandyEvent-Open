@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/surface_0">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbarSlowmo"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@drawable/bg_topbar_gradient"
+        app:navigationIcon="@drawable/ic_back"
+        app:title="子弹时间回放"
+        app:titleTextColor="@color/text_primary" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#000">
+
+        <VideoView
+            android:id="@+id/videoSlowmo"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <TextView
+            android:id="@+id/tvMeta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_margin="10dp"
+            android:padding="8dp"
+            android:background="@drawable/bg_pill"
+            android:textColor="@color/brand_cyan"
+            android:textStyle="bold"
+            android:textSize="11sp"
+            android:text="" />
+    </FrameLayout>
+</LinearLayout>

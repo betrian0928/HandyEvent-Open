@@ -1,0 +1,54 @@
+*.iml
+.gradle
+/local.properties
+local.properties.*
+/.idea/
+.DS_Store
+build/
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+*.apk
+*.aab
+*.keystore
+*.jks
+*.p12
+*.pem
+secrets.properties
+.env
+.env.*
+
+# 大型采集数据（超 GitHub 100MB 限制 / 本地调试产物）
+events.raw
+events.raw.tmp_index
+*.pcapng
+slowmo_*/
+Thumbs.db
+
+# Kotlin 增量编译缓存
+.kotlin/
+
+# 本地研发资料（保留在工作区，不进入公开产品仓库）
+/.agents/
+/.claude/
+/skills-lock.json
+/HANDYEVENT.md
+/TECHNICAL_REPORT.md
+/design-system/
+/presentation/
+/deployed_pose_model/
+/detection_inference.py
+/docs/PRD-*.md
+/docs/RELEASE_CHECKLIST.md
+/docs/GITHUB_RELEASE_COPY.md
+/docs/perf-review-*.md
+/docs/reports/
+/docs/*_Technical_Overview_*.docx
+
+# 本地实验媒体
+/6242f209b5c9afb53175627f13b59130.jpg
+/orig_*.png
+/interp_*.png
+*.onnx.data
+*.torchscript

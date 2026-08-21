@@ -1,0 +1,26 @@
+* text=auto
+
+*.kt text eol=lf
+*.kts text eol=lf
+*.xml text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+gradlew text eol=lf
+*.bat text eol=crlf
+
+*.apk binary
+*.aab binary
+*.jar binary
+*.jpg binary
+*.png binary
+*.webp binary
+*.onnx binary
+*.data binary
+*.torchscript binary
+*.pcapng binary
+*.pptx binary
+*.docx binary
+*.pdf binary

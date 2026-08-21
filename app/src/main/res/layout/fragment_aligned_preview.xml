@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/surface_0">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbarAligned"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@drawable/bg_topbar_gradient"
+        app:navigationIcon="@drawable/ic_back"
+        app:title="对比预览（事件 ↕ RGB warp 到事件）"
+        app:titleTextColor="@color/text_primary" />
+
+    <!-- 上半：事件画面，裁剪到 eventBbox -->
+    <FrameLayout
+        android:id="@+id/panelEvent"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#000"
+        android:clipChildren="true">
+
+        <ImageView
+            android:id="@+id/ivEvent"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="matrix"
+            android:contentDescription="@null" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_margin="8dp"
+            android:padding="6dp"
+            android:background="@drawable/bg_pill"
+            android:text="事件"
+            android:textColor="@color/brand_cyan"
+            android:textStyle="bold"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|end"
+            android:layout_margin="8dp"
+            android:padding="6dp"
+            android:background="@drawable/bg_pill"
+            android:text="加载中…"
+            android:textColor="@color/text_primary"
+            android:textSize="11sp" />
+    </FrameLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/outline_subtle" />
+
+    <!-- 下半：RGB warp 到事件坐标后，同样裁剪到 eventBbox -->
+    <FrameLayout
+        android:id="@+id/panelRgb"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#000"
+        android:clipChildren="true">
+
+        <ImageView
+            android:id="@+id/ivRgb"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="matrix"
+            android:contentDescription="@null" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_margin="8dp"
+            android:padding="6dp"
+            android:background="@drawable/bg_pill"
+            android:text="RGB→事件"
+            android:textColor="@color/brand_cyan"
+            android:textStyle="bold"
+            android:textSize="11sp" />
+    </FrameLayout>
+
+</LinearLayout>

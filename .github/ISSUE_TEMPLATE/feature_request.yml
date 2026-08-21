@@ -1,0 +1,32 @@
+name: Feature request
+description: Propose a focused workflow, algorithm, or usability improvement
+title: "[Feature] "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Field problem
+      description: What task cannot be completed today, and who encounters it?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed outcome
+      description: Describe the user-visible result, not only an algorithm name.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Hardware, data, or references
+      description: Include public links and test hardware. Do not upload restricted material.
+  - type: checkboxes
+    id: boundaries
+    attributes:
+      label: Data-path boundary
+      options:
+        - label: This proposal can keep USB capture and RAW recording isolated from optional processing.
+          required: true

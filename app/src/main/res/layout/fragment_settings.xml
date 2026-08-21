@@ -1,0 +1,1062 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/settingsRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/surface_0">
+
+    <!-- ── Top app bar ── -->
+    <com.google.android.material.appbar.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@android:color/transparent"
+        android:elevation="0dp"
+        app:liftOnScroll="true">
+
+        <com.google.android.material.appbar.MaterialToolbar
+            android:id="@+id/toolbarSettings"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@drawable/bg_topbar_gradient"
+            app:navigationIcon="@drawable/ic_back"
+            app:title="采集设置"
+            app:titleTextAppearance="?attr/textAppearanceTitleLarge"
+            app:titleTextColor="@color/text_primary" />
+
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <!-- ── Scrollable content ── -->
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:id="@+id/settingsContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="8dp"
+            android:paddingBottom="32dp">
+
+            <!-- ═══ 相机连接 ═══ -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/HandyCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="14dp">
+
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:src="@drawable/ic_section_link"
+                            android:layout_marginEnd="10dp"
+                            android:contentDescription="@null" />
+
+                        <TextView
+                            style="@style/SectionTitle"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="相机连接" />
+
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvSettingsConnStatus"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="?attr/textAppearanceBodyMedium"
+                        android:textColor="@color/text_secondary"
+                        android:fontFamily="monospace"
+                        android:paddingBottom="14dp"
+                        android:text="未连接" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnSettingsScan"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="8dp"
+                            android:text="扫描" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnSettingsConnect"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:text="连接"
+                            android:enabled="false" />
+
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/outline_subtle"
+                        android:layout_marginVertical="14dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnOpenCalibration"
+                        style="@style/Widget.Material3.Button.TextButton.Icon"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:text="相机标定（事件 + RGB）"
+                        app:icon="@drawable/ic_section_tune"
+                        app:iconGravity="textStart" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnOpenEventIntrinsic"
+                        style="@style/Widget.Material3.Button.TextButton.Icon"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:text="① 事件相机内参单标"
+                        app:icon="@drawable/ic_section_tune"
+                        app:iconGravity="textStart" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnOpenRgbIntrinsic"
+                        style="@style/Widget.Material3.Button.TextButton.Icon"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:text="② RGB 相机内参单标"
+                        app:icon="@drawable/ic_section_tune"
+                        app:iconGravity="textStart" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnOpenStereoCalibration"
+                        style="@style/Widget.Material3.Button.TextButton.Icon"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:text="③ RGB + Event 联合标定"
+                        app:icon="@drawable/ic_section_tune"
+                        app:iconGravity="textStart" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnOpenAlignedPreview"
+                        style="@style/Widget.Material3.Button.TextButton.Icon"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:text="④ 对比预览（RGB warp 到事件视角）"
+                        android:textColor="@color/brand_cyan"
+                        app:icon="@drawable/ic_section_eye"
+                        app:iconGravity="textStart" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnOpenVfiPreview"
+                        style="@style/Widget.Material3.Button.TextButton.Icon"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:text="⑤ 实时插帧预览（RGB 光流，Phase A）"
+                        android:textColor="@color/brand_cyan"
+                        app:icon="@drawable/ic_section_eye"
+                        app:iconGravity="textStart" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnOpenVfiBulletTime"
+                        style="@style/Widget.Material3.Button.TextButton.Icon"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:text="⑥ 子弹时间（事件+RGB 16x 慢动作，B0）"
+                        android:textColor="@color/brand_cyan"
+                        app:icon="@drawable/ic_section_eye"
+                        app:iconGravity="textStart" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ═══ 灵敏度预设 ═══ -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/HandyCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="14dp">
+
+                        <ImageView android:layout_width="22dp" android:layout_height="22dp"
+                            android:src="@drawable/ic_section_tune"
+                            android:layout_marginEnd="10dp" android:contentDescription="@null" />
+                        <TextView style="@style/SectionTitle"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="灵敏度预设" />
+                    </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButtonToggleGroup
+                        android:id="@+id/biasToggleGroup"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:singleSelection="true"
+                        app:selectionRequired="true">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnBiasLow"
+                            style="?attr/materialButtonOutlinedStyle"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:text="低噪声" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnBiasMedium"
+                            style="?attr/materialButtonOutlinedStyle"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:text="标准" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnBiasHigh"
+                            style="?attr/materialButtonOutlinedStyle"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:text="高灵敏" />
+
+                    </com.google.android.material.button.MaterialButtonToggleGroup>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="低：噪声少 · 标：默认 · 高：捕捉细节多但噪声增加"
+                        style="@style/SectionHint"
+                        android:paddingTop="10dp" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ═══ bias 逐参数微调（PRD R7a） ═══ -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/HandyCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <ImageView android:layout_width="22dp" android:layout_height="22dp"
+                            android:src="@drawable/ic_section_tune"
+                            android:layout_marginEnd="10dp" android:contentDescription="@null" />
+                        <TextView style="@style/SectionTitle"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="逐参数微调" />
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switchBiasAdvanced"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+
+                    <!-- 六个滑条由 SettingsFragment 依 Bias 枚举生成：区间与出厂值
+                         必须只有一个来源，写死在 XML 里迟早和枚举漂移 -->
+                    <LinearLayout
+                        android:id="@+id/biasAdvancedContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone"
+                        android:paddingTop="8dp" />
+
+                    <TextView
+                        android:id="@+id/tvBiasAdvancedHint"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="↑ = 增大该值提高事件率 · ↓ = 增大该值降低事件率。数值变橙表示已偏离出厂值。"
+                        style="@style/SectionHint"
+                        android:visibility="gone"
+                        android:paddingTop="10dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnBiasReset"
+                        style="?attr/materialButtonOutlinedStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:layout_marginTop="10dp"
+                        android:visibility="gone"
+                        android:text="全部恢复出厂值" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ═══ 片上硬件 ROI ═══ -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/HandyCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="14dp">
+
+                        <ImageView android:layout_width="22dp" android:layout_height="22dp"
+                            android:src="@drawable/ic_section_tune"
+                            android:layout_marginEnd="10dp" android:contentDescription="@null" />
+                        <TextView style="@style/SectionTitle"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="片上 ROI（居中）" />
+                    </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButtonToggleGroup
+                        android:id="@+id/roiToggleGroup"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:singleSelection="true"
+                        app:selectionRequired="true">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnRoiFull"
+                            style="?attr/materialButtonOutlinedStyle"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:text="全幅" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnRoiHalf"
+                            style="?attr/materialButtonOutlinedStyle"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:text="1/2 面积" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnRoiQuarter"
+                            style="?attr/materialButtonOutlinedStyle"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:text="1/4 面积" />
+
+                    </com.google.android.material.button.MaterialButtonToggleGroup>
+
+                    <TextView
+                        android:id="@+id/tvRoiStatus"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="框外事件在传感器片上就不产生 —— 直接省 USB 带宽 / 解码 CPU / 供电，与软件裁剪不同"
+                        style="@style/SectionHint"
+                        android:paddingTop="10dp" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ═══ 事件率控制 ERC ═══ -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/HandyCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="14dp">
+
+                        <ImageView android:layout_width="22dp" android:layout_height="22dp"
+                            android:src="@drawable/ic_section_tune"
+                            android:layout_marginEnd="10dp" android:contentDescription="@null" />
+                        <TextView style="@style/SectionTitle"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="事件率控制（ERC）" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="目标事件率（默认无上限）"
+                        android:textAppearance="?attr/textAppearanceBodySmall"
+                        android:textColor="@color/text_secondary"
+                        android:paddingBottom="8dp" />
+
+                    <com.google.android.material.button.MaterialButtonToggleGroup
+                        android:id="@+id/ercTargetToggleGroup"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:singleSelection="true"
+                        app:selectionRequired="true">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnErc50"
+                            style="?attr/materialButtonOutlinedStyle"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:text="50" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnErc70"
+                            style="?attr/materialButtonOutlinedStyle"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:text="70" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnErc90"
+                            style="?attr/materialButtonOutlinedStyle"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:text="90" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnErc110"
+                            style="?attr/materialButtonOutlinedStyle"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:text="110" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnErcMax"
+                            style="?attr/materialButtonOutlinedStyle"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:text="无上限" />
+
+                    </com.google.android.material.button.MaterialButtonToggleGroup>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/outline_subtle"
+                        android:layout_marginVertical="14dp" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchErcDropping"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:text="超标时抽样丢弃"
+                        android:textColor="@color/text_primary" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchBypassDecode"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:text="录制时暂停预览解码"
+                        android:textColor="@color/text_primary" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        style="@style/SectionHint"
+                        android:text="解码与 USB 收包共用一个线程。主机跟不上会让相机 FIFO 堵住并丢事件，产生与硬件极限同形的空洞。打开后若空洞消失，瓶颈就在手机侧。录制期间预览静止，RAW 落盘不受影响。" />
+
+                    <TextView
+                        android:id="@+id/tvErcStatus"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        style="@style/SectionHint"
+                        android:paddingTop="10dp"
+                        android:text="默认无上限：连接后会将目标字段拉满，让传感器按实际能力输出。只有需要主动限流时才选择 50–110 MEv/s。" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnDumpRegisters"
+                        style="@style/Widget.Material3.Button.TextButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="4dp"
+                        android:text="回读寄存器核对" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ═══ 采集配置存取（PRD R7b） ═══ -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/HandyCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="14dp">
+
+                        <ImageView android:layout_width="22dp" android:layout_height="22dp"
+                            android:src="@drawable/ic_section_tune"
+                            android:layout_marginEnd="10dp" android:contentDescription="@null" />
+                        <TextView style="@style/SectionTitle"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="采集配置" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvCaptureConfigSummary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="monospace"
+                        android:textSize="11sp"
+                        android:textColor="@color/text_secondary"
+                        android:layout_marginBottom="12dp"
+                        android:text="—" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnConfigExport"
+                            style="?attr/materialButtonOutlinedStyle"
+                            android:layout_width="0dp"
+                            android:layout_height="44dp"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="6dp"
+                            android:text="复制配置" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnConfigImport"
+                            style="?attr/materialButtonOutlinedStyle"
+                            android:layout_width="0dp"
+                            android:layout_height="44dp"
+                            android:layout_weight="1"
+                            android:layout_marginStart="6dp"
+                            android:text="粘贴应用" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="键名与录制的 meta.json 一致 —— 任意一条录制的元数据都能直接粘进来复现当时的片上参数"
+                        style="@style/SectionHint"
+                        android:paddingTop="10dp" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ═══ 默认录制时长 ═══ -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/HandyCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="6dp">
+
+                        <ImageView android:layout_width="22dp" android:layout_height="22dp"
+                            android:src="@drawable/ic_section_timer"
+                            android:layout_marginEnd="10dp" android:contentDescription="@null" />
+                        <TextView style="@style/SectionTitle"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="默认录制时长" />
+                    </LinearLayout>
+
+                    <RadioGroup
+                        android:id="@+id/rgDefaultDuration"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <com.google.android.material.radiobutton.MaterialRadioButton
+                            android:id="@+id/rb1s" android:text="1 秒"
+                            android:layout_width="match_parent" android:layout_height="48dp" />
+                        <com.google.android.material.radiobutton.MaterialRadioButton
+                            android:id="@+id/rb5s" android:text="5 秒"
+                            android:layout_width="match_parent" android:layout_height="48dp" />
+                        <com.google.android.material.radiobutton.MaterialRadioButton
+                            android:id="@+id/rb10s" android:text="10 秒"
+                            android:layout_width="match_parent" android:layout_height="48dp"
+                            android:checked="true" />
+                        <com.google.android.material.radiobutton.MaterialRadioButton
+                            android:id="@+id/rb30s" android:text="30 秒"
+                            android:layout_width="match_parent" android:layout_height="48dp" />
+                        <com.google.android.material.radiobutton.MaterialRadioButton
+                            android:id="@+id/rbInf" android:text="不限时（手动停止）"
+                            android:layout_width="match_parent" android:layout_height="48dp" />
+
+                    </RadioGroup>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ═══ 热像素过滤 ═══ -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/HandyCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <ImageView android:layout_width="22dp" android:layout_height="22dp"
+                            android:src="@drawable/ic_section_filter"
+                            android:layout_marginEnd="10dp" android:contentDescription="@null" />
+                        <TextView style="@style/SectionTitle"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="热像素过滤" />
+                    </LinearLayout>
+
+                    <TextView
+                        style="@style/SectionHint"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="对准静止场景检测持续触发的噪声像素并屏蔽"
+                        android:paddingTop="6dp"
+                        android:paddingBottom="14dp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnDetectHotPixels"
+                            style="@style/Widget.Material3.Button.TonalButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="42dp"
+                            android:text="开始检测 5s" />
+
+                        <TextView
+                            android:id="@+id/tvHotPixelStatus"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:paddingStart="14dp"
+                            android:textAppearance="?attr/textAppearanceBodySmall"
+                            android:textColor="@color/text_secondary"
+                            android:text="—" />
+
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/outline_subtle"
+                        android:layout_marginVertical="14dp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switchHotPixelFilter"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="应用过滤"
+                            android:textColor="@color/text_primary"
+                            android:enabled="false" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnClearHotPixels"
+                            style="@style/Widget.Material3.Button.TextButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="清除"
+                            android:textColor="?attr/colorError"
+                            android:visibility="gone" />
+
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ═══ 显示模式 ═══ -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/HandyCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="6dp">
+
+                        <ImageView android:layout_width="22dp" android:layout_height="22dp"
+                            android:src="@drawable/ic_section_eye"
+                            android:layout_marginEnd="10dp" android:contentDescription="@null" />
+                        <TextView style="@style/SectionTitle"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="显示模式" />
+                    </LinearLayout>
+
+                    <RadioGroup
+                        android:id="@+id/rgDisplayMode"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <com.google.android.material.radiobutton.MaterialRadioButton
+                            android:id="@+id/rbAccumulation"
+                            android:text="累积模式（推荐，无残影）"
+                            android:layout_width="match_parent"
+                            android:layout_height="48dp"
+                            android:checked="true" />
+
+                        <com.google.android.material.radiobutton.MaterialRadioButton
+                            android:id="@+id/rbTimeSurface"
+                            android:text="Time Surface 衰减"
+                            android:layout_width="match_parent"
+                            android:layout_height="48dp" />
+                    </RadioGroup>
+
+                    <!-- Accumulation window -->
+                    <LinearLayout
+                        android:id="@+id/layoutAccumulation"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingTop="10dp">
+
+                        <TextView
+                            android:id="@+id/tvAccum"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="累积窗口 = 10 ms"
+                            android:textColor="@color/brand_cyan"
+                            android:textSize="13sp"
+                            android:fontFamily="monospace" />
+
+                        <SeekBar
+                            android:id="@+id/seekAccum"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:max="99"
+                            android:progress="9"
+                            android:progressTint="@color/brand_cyan"
+                            android:thumbTint="@color/brand_cyan" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/outline_subtle"
+                        android:layout_marginVertical="6dp" />
+
+                    <!-- τ -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:paddingTop="6dp">
+
+                        <TextView
+                            android:id="@+id/tvTau"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="衰减时间 τ = 50 ms"
+                            android:textColor="@color/brand_cyan"
+                            android:textSize="13sp"
+                            android:fontFamily="monospace" />
+
+                        <TextView
+                            style="@style/SectionHint"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="越小越清晰，越大拖尾越长" />
+
+                        <SeekBar
+                            android:id="@+id/seekTau"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:max="190"
+                            android:progress="40"
+                            android:progressTint="@color/brand_cyan"
+                            android:thumbTint="@color/brand_cyan" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ═══ WiFi 传输 ═══ -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/HandyCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="14dp">
+
+                        <ImageView android:layout_width="22dp" android:layout_height="22dp"
+                            android:src="@drawable/ic_section_wifi"
+                            android:layout_marginEnd="10dp" android:contentDescription="@null" />
+                        <TextView style="@style/SectionTitle"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="WiFi 文件传输" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:background="@color/surface_2"
+                        android:padding="12dp"
+                        android:layout_marginBottom="12dp">
+
+                        <TextView
+                            android:id="@+id/tvWifiUrl"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="monospace"
+                            android:textSize="12sp"
+                            android:textColor="@color/text_secondary"
+                            android:text="— 未启动"
+                            android:singleLine="true"
+                            android:ellipsize="middle" />
+
+                        <ImageButton
+                            android:id="@+id/btnCopyWifiUrl"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:src="@drawable/ic_copy"
+                            android:scaleType="center"
+                            android:padding="12dp"
+                            android:background="@drawable/bg_icon_btn"
+                            android:contentDescription="复制 WiFi 传输地址"
+                            app:tint="@color/text_secondary" />
+                    </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnWifiServer"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:text="开启 WiFi 传输" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="地址里带一次性访问令牌，停止传输即失效。没有完整地址的人打不开 —— 请用右侧按钮复制，别只抄 IP。"
+                        style="@style/SectionHint"
+                        android:paddingTop="10dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ═══ 时间同步 ═══ -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/HandyCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+
+                        <ImageView android:layout_width="22dp" android:layout_height="22dp"
+                            android:src="@drawable/ic_section_sync"
+                            android:layout_marginEnd="10dp" android:contentDescription="@null" />
+                        <TextView style="@style/SectionTitle"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="时间同步" />
+                    </LinearLayout>
+
+                    <TextView
+                        style="@style/SectionHint"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="对齐事件相机时钟与手机时钟"
+                        android:paddingTop="6dp"
+                        android:paddingBottom="14dp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnTapSync"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:layout_marginEnd="8dp"
+                            android:text="敲击同步" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnFlashSync"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="0dp"
+                            android:layout_height="48dp"
+                            android:layout_weight="1"
+                            android:text="闪光同步" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvSyncStatus"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:padding="12dp"
+                        android:background="@color/surface_2"
+                        android:fontFamily="monospace"
+                        android:textSize="12sp"
+                        android:textColor="@color/text_secondary"
+                        android:text="— 未同步" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- ═══ USB 信息 ═══ -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/HandyCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginBottom="12dp">
+
+                        <ImageView android:layout_width="22dp" android:layout_height="22dp"
+                            android:src="@drawable/ic_section_info"
+                            android:layout_marginEnd="10dp" android:contentDescription="@null" />
+                        <TextView style="@style/SectionTitle"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="USB 信息" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvUsbInfo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="12dp"
+                        android:background="@color/surface_2"
+                        android:fontFamily="monospace"
+                        android:textSize="11sp"
+                        android:textColor="@color/text_tertiary"
+                        android:text="未连接" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnCopyCompatibilityReport"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="复制设备兼容报告" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

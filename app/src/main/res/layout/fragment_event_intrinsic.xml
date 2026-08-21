@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/surface_0">
+
+    <!-- ═══ Top bar ═══ -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbarEvIntrinsic"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@drawable/bg_topbar_gradient"
+        app:navigationIcon="@drawable/ic_back"
+        app:title="事件相机内参标定（Charuco）"
+        app:titleTextColor="@color/text_primary" />
+
+    <!-- ═══ 主预览（事件累积帧 + 角点覆盖）═══ -->
+    <com.google.android.material.card.MaterialCardView
+        style="@style/HandyCard"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginTop="8dp">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#000">
+
+            <ImageView
+                android:id="@+id/ivEventPreview"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitCenter"
+                android:background="#000"
+                android:contentDescription="事件累积灰度图" />
+
+            <com.example.handyevent.CornerOverlayView
+                android:id="@+id/overlayCorners"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+
+            <!-- 角落状态徽章 -->
+            <TextView
+                android:id="@+id/tvDetectBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|start"
+                android:layout_margin="10dp"
+                android:background="#CC000000"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="6dp"
+                android:fontFamily="monospace"
+                android:textSize="11sp"
+                android:textColor="#00D4FF"
+                android:text="等待事件流..." />
+
+            <TextView
+                android:id="@+id/tvDensityBadge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="top|end"
+                android:layout_margin="10dp"
+                android:background="#CC000000"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="6dp"
+                android:fontFamily="monospace"
+                android:textSize="11sp"
+                android:textColor="#FFC107"
+                android:text="blink px: 0" />
+
+        </FrameLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- ═══ 缩略图条 ═══ -->
+    <com.google.android.material.card.MaterialCardView
+        style="@style/HandyCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginTop="6dp">
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:id="@+id/thumbnailStrip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="6dp"
+                android:minHeight="80dp"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/tvNoThumbHint"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="14dp"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp"
+                    android:text="尚未采集姿态 — 打开 charuco_pattern.html，调至 20Hz darken，检测 ≥8 角点后采集" />
+
+            </LinearLayout>
+        </HorizontalScrollView>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- ═══ 控制面板 ═══ -->
+    <com.google.android.material.card.MaterialCardView
+        style="@style/HandyCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="12dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginBottom="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <!-- 状态行 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="10dp">
+
+                <TextView
+                    android:id="@+id/tvProgress"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:text="进度: 0/12（最小） · 0/30（推荐）" />
+
+                <TextView
+                    android:id="@+id/tvRms"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="monospace"
+                    android:textColor="#00D4FF"
+                    android:textSize="12sp"
+                    android:text="RMS: —" />
+            </LinearLayout>
+
+            <!-- 累积窗口滑块 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="累积"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp" />
+
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/sliderAccum"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:valueFrom="50"
+                    android:valueTo="500"
+                    android:stepSize="10"
+                    android:value="100" />
+
+                <TextView
+                    android:id="@+id/tvAccumValue"
+                    android:layout_width="44dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="end"
+                    android:fontFamily="monospace"
+                    android:textColor="@color/text_primary"
+                    android:textSize="12sp"
+                    android:text="100ms" />
+            </LinearLayout>
+
+            <!-- 操作行：重置 / 采集 / 自动 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="10dp"
+                android:gravity="center_vertical">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnReset"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="6dp"
+                    android:text="重置"
+                    android:textSize="13sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCapture"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="2"
+                    android:layout_marginHorizontal="6dp"
+                    android:text="采集"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:enabled="false" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switchAutoCapture"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="6dp"
+                    android:text="自动"
+                    android:textColor="@color/text_primary"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- 结果行：求解 / 保存 — 总是占满整行，方便竖屏看到 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="8dp">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSolve"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    android:text="求解（需 ≥12 张）"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:backgroundTint="#00D4FF"
+                    android:textColor="#000000"
+                    android:enabled="false" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSave"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    android:text="保存"
+                    android:textSize="14sp"
+                    android:enabled="false" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+</LinearLayout>

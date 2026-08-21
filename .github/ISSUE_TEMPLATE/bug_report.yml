@@ -1,0 +1,75 @@
+name: Bug report
+description: Report a reproducible HandyEvent problem
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not attach private recordings, USB serial numbers, access tokens, or NDA material.
+        Use the security policy for vulnerabilities.
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      placeholder: v0.1.0-alpha or commit hash
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone and Android version
+      placeholder: Samsung Galaxy S24 Ultra, Android 16
+    validations:
+      required: true
+  - type: input
+    id: camera
+    attributes:
+      label: Event camera and firmware
+      placeholder: Camera model, adapter version, and firmware
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - USB connection / initialization
+        - Preview / rendering
+        - RAW recording / integrity
+        - P0 vibration frequency
+        - Calibration
+        - Playback / export / WiFi
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps
+      description: Include power arrangement, settings, duration, and whether the problem repeats.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior and integrity result
+      description: Include app-side dropped blocks, write errors, and EVT3 timeline gaps when relevant.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I removed tokens, serial numbers, private recordings, and personal information.
+          required: true
+        - label: I searched existing issues for the same problem.
+          required: true

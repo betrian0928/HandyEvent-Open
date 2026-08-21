@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    USB device filter — controls which attached devices auto-launch this app.
+    Prophesee cameras use Cypress FX3 USB controller: VID 0x04B4 (= 1204 decimal).
+    The app also enumerates ALL USB devices via the Scan button regardless of this filter.
+-->
+<resources>
+    <!-- 与 DeviceProfile.KNOWN 保持同步：加设备时两处都要改（filter 只能写字面量） -->
+    <!-- Prophesee EVK4 — VID 0x04B4 (1204), PID 0x00F5 (245)；传输层未移植，
+         但先让它能唤起 app，否则用户插上毫无反馈 -->
+    <usb-device vendor-id="1204" product-id="245" />
+</resources>

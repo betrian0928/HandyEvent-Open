@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Device compatibility guide
+    url: https://github.com/betrian0928/HandyEvent/blob/master/docs/DEVICE_COMPATIBILITY.md
+    about: Read the support boundary before requesting a new camera.
+  - name: Security report
+    url: https://github.com/betrian0928/HandyEvent/security/advisories/new
+    about: Privately report a vulnerability; do not publish exploit details in an issue.

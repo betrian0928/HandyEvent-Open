@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand -->
+    <color name="brand_cyan">#2ADDF5</color>
+    <color name="brand_cyan_dim">#0B8198</color>
+    <color name="brand_cyan_soft">#B9F6FF</color>
+    <color name="brand_cyan_glow">#332ADDF5</color>
+    <color name="brand_teal">#56E3CA</color>
+    <color name="brand_red">#FF5C70</color>
+    <color name="brand_green">#38E69A</color>
+    <color name="brand_amber">#FFD166</color>
+
+    <!-- Semantic acquisition states -->
+    <color name="status_live">#5EEA9D</color>
+    <color name="status_ready">#FFD166</color>
+    <color name="status_offline">#8A96AA</color>
+    <color name="status_error">#FF6B6B</color>
+
+    <!-- Dark surfaces -->
+    <color name="surface_0">#060914</color>   <!-- root background -->
+    <color name="surface_1">#0C1322</color>   <!-- cards -->
+    <color name="surface_2">#141E31</color>   <!-- elevated cards / chips -->
+    <color name="surface_3">#1C2941</color>   <!-- selected chips / pressed -->
+    <color name="surface_4">#263652</color>   <!-- strongest non-modal elevation -->
+    <color name="outline_subtle">#253550</color>
+    <color name="outline_strong">#425978</color>
+    <color name="hud_surface">#F20A1120</color>
+    <color name="control_surface">#FA080D18</color>
+
+    <!-- Text -->
+    <color name="text_primary">#FFFFFFFF</color>
+    <color name="text_secondary">#C2CDE0</color>
+    <color name="text_tertiary">#99A8BF</color>
+    <color name="text_disabled">#5D6B80</color>
+
+    <!-- Legacy -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

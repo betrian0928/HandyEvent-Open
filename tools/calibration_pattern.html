@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Event Camera Calibration Pattern</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
+  html, body { width: 100%; height: 100%; background: #000; overflow: hidden; cursor: none; }
+
+  .container {
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+  }
+
+  /* 两个棋盘格图层叠加，靠 opacity 切换 */
+  .board-layer {
+    position: absolute;
+    display: grid;
+    /* 用 inset shadow 制造硬边 */
+  }
+  .cell { box-sizing: border-box; }
+  .cell.white { background: #FFFFFF; }
+  .cell.black { background: #000000; }
+  /* 反相图层：把 white/black 调换 */
+  .board-layer.inverted .cell.white { background: #000000; }
+  .board-layer.inverted .cell.black { background: #FFFFFF; }
+
+  #info {
+    position: fixed;
+    top: 12px; left: 12px;
+    color: #555;
+    font-family: monospace;
+    font-size: 12px;
+    pointer-events: none;
+    z-index: 100;
+  }
+  #help {
+    position: fixed;
+    bottom: 12px; left: 12px; right: 12px;
+    color: #555;
+    font-family: monospace;
+    font-size: 11px;
+    text-align: center;
+    pointer-events: none;
+    z-index: 100;
+  }
+</style>
+</head>
+<body>
+  <div id="info"></div>
+  <div class="container">
+    <div id="boardA" class="board-layer"></div>
+    <div id="boardB" class="board-layer inverted"></div>
+  </div>
+  <div id="help">
+    F11 全屏 · +/- 调方格 · [ ] 调频率 · M 切换闪烁模式(invert/darken) · H 隐藏文字
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    let cols = +(params.get('cols') || 10);     // 方格列数
+    let rows = +(params.get('rows') || 7);      // 方格行数（内角点 = cols-1, rows-1）
+    let size = +(params.get('size') || 90);     // 每格像素
+    let freq = +(params.get('freq') || 30);     // 闪烁 Hz
+    let mode = (params.get('mode') || 'invert'); // 'invert' (强) | 'darken' (弱)
+
+    const boardA = document.getElementById('boardA');
+    const boardB = document.getElementById('boardB');
+    const info  = document.getElementById('info');
+    const help  = document.getElementById('help');
+
+    function rebuild() {
+      [boardA, boardB].forEach((board, idx) => {
+        board.innerHTML = '';
+        board.style.gridTemplateColumns = `repeat(${cols}, ${size}px)`;
+        board.style.gridTemplateRows    = `repeat(${rows}, ${size}px)`;
+        board.style.boxShadow = '0 0 0 6px #444';
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const cell = document.createElement('div');
+            cell.className = 'cell ' + ((r + c) % 2 === 0 ? 'white' : 'black');
+            board.appendChild(cell);
+          }
+        }
+      });
+      updateInfo();
+    }
+
+    function updateInfo() {
+      info.textContent =
+        `${cols}×${rows} 方格 (内角点 ${cols-1}×${rows-1}) | ` +
+        `每格 ${size}px | 闪烁 ${freq}Hz | 模式 ${mode}`;
+    }
+
+    // ── 闪烁循环 ────────────────────────────────────────────────────────
+    let showA = true;
+    let lastToggle = performance.now();
+
+    function loop(ts) {
+      const halfPeriod = 500 / freq;
+      if (ts - lastToggle >= halfPeriod) {
+        showA = !showA;
+        if (mode === 'invert') {
+          // 强模式：A 显示正向、B 显示反相，瞬时切换
+          boardA.style.opacity = showA ? '1' : '0';
+          boardB.style.opacity = showA ? '0' : '1';
+        } else {
+          // 弱模式：只显示 A，整体降亮度模拟原来的行为
+          boardA.style.opacity = '1';
+          boardB.style.opacity = '0';
+          boardA.style.filter = showA ? 'brightness(1)' : 'brightness(0.15)';
+        }
+        lastToggle = ts;
+      }
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+
+    // ── 快捷键 ──────────────────────────────────────────────────────────
+    let infoVisible = true;
+    document.addEventListener('keydown', e => {
+      switch (e.key) {
+        case '+': case '=': size = Math.min(size + 10, 200); rebuild(); break;
+        case '-': case '_': size = Math.max(size - 10, 30);  rebuild(); break;
+        case '[':           freq = Math.max(freq - 5, 5);    updateInfo(); break;
+        case ']':           freq = Math.min(freq + 5, 100);  updateInfo(); break;
+        case 'm': case 'M':
+          mode = (mode === 'invert' ? 'darken' : 'invert');
+          boardA.style.filter = '';
+          updateInfo();
+          break;
+        case 'h': case 'H':
+          infoVisible = !infoVisible;
+          info.style.display = help.style.display = infoVisible ? '' : 'none';
+          break;
+      }
+    });
+
+    rebuild();
+  </script>
+</body>
+</html>

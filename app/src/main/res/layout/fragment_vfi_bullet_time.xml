@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/surface_0">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbarBullet"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@drawable/bg_topbar_gradient"
+        app:navigationIcon="@drawable/ic_back"
+        app:title="子弹时间"
+        app:subtitle="事件流 ×8 插帧慢动作"
+        app:titleTextColor="@color/text_primary"
+        app:subtitleTextColor="@color/text_secondary" />
+
+    <!-- 实时预览 + 覆盖层（提示 pill / 事件流状态 chip / 进度条） -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#000">
+
+        <androidx.camera.view.PreviewView
+            android:id="@+id/previewRgb"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:scaleType="fitCenter" />
+
+        <!-- 处理完播放结果（三栏对比）。默认隐藏，处理结束后显示在 preview 之上 -->
+        <VideoView
+            android:id="@+id/videoResult"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone"
+            android:background="#000" />
+
+        <TextView
+            android:id="@+id/tvHint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:layout_margin="10dp"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="7dp"
+            android:background="@drawable/bg_pill"
+            android:textColor="@color/brand_cyan"
+            android:textStyle="bold"
+            android:textSize="11sp"
+            android:text="准备 — 按下方按钮录 2 秒" />
+
+        <!-- 事件流活性指示：绿点=正常，红点=断流（录前 guard 的可视化） -->
+        <LinearLayout
+            android:id="@+id/chipStream"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|end"
+            android:layout_margin="10dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="7dp"
+            android:background="@drawable/bg_pill">
+
+            <View
+                android:id="@+id/ledStream"
+                android:layout_width="8dp"
+                android:layout_height="8dp"
+                android:background="@drawable/bg_led_dot"
+                android:backgroundTint="@color/text_tertiary" />
+
+            <TextView
+                android:id="@+id/tvStream"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp"
+                android:text="事件流 · 检测中" />
+        </LinearLayout>
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/progress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:layout_margin="12dp"
+            android:visibility="gone"
+            app:indicatorColor="@color/brand_cyan"
+            app:trackColor="@color/surface_3" />
+    </FrameLayout>
+
+    <!-- 底部：状态卡片 + 控制按钮 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:background="@color/surface_1">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/bg_chip"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="等待中"
+                android:textColor="@color/text_primary"
+                android:textSize="13sp"
+                android:fontFamily="monospace" />
+
+            <TextView
+                android:id="@+id/tvResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:textColor="@color/text_secondary"
+                android:textSize="11sp"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRecord"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="14dp"
+            android:text="录 2 秒 · 生成 8× 慢动作"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="@color/white"
+            app:backgroundTint="@color/brand_red"
+            app:icon="@drawable/ic_record_dot"
+            app:iconTint="@color/white"
+            app:iconSize="16dp"
+            app:iconGravity="textStart"
+            app:cornerRadius="28dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAgain"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:visibility="gone"
+            android:text="再录一段"
+            android:textColor="@color/text_primary"
+            app:icon="@drawable/ic_replay"
+            app:iconTint="@color/brand_cyan"
+            app:iconSize="18dp"
+            app:iconGravity="textStart"
+            app:strokeColor="@color/outline_subtle"
+            app:cornerRadius="24dp" />
+    </LinearLayout>
+
+</LinearLayout>

@@ -1,0 +1,122 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Force dark theme — no DayNight, so dark mode is always applied -->
+    <style name="Base.Theme.HandyEvent" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/brand_cyan</item>
+        <item name="colorOnPrimary">#001116</item>
+        <item name="colorPrimaryContainer">@color/brand_cyan_dim</item>
+        <item name="colorOnPrimaryContainer">#FFFFFF</item>
+
+        <item name="colorSecondary">@color/brand_teal</item>
+        <item name="colorOnSecondary">#001A14</item>
+        <item name="colorSecondaryContainer">#1A3F38</item>
+        <item name="colorOnSecondaryContainer">@color/brand_teal</item>
+
+        <item name="colorTertiary">@color/brand_amber</item>
+        <item name="colorError">@color/brand_red</item>
+
+        <item name="android:colorBackground">@color/surface_0</item>
+        <item name="colorSurface">@color/surface_0</item>
+        <item name="colorSurfaceVariant">@color/surface_2</item>
+        <item name="colorSurfaceContainer">@color/surface_1</item>
+        <item name="colorSurfaceContainerHigh">@color/surface_2</item>
+        <item name="colorSurfaceContainerHighest">@color/surface_3</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorOutline">@color/outline_subtle</item>
+        <item name="colorOutlineVariant">@color/outline_subtle</item>
+        <item name="android:colorAccent">@color/brand_cyan</item>
+        <item name="android:windowBackground">@color/surface_0</item>
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorControlHighlight">@color/brand_cyan_glow</item>
+
+        <!-- System bars edge-to-edge -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="29">false</item>
+        <item name="android:enforceStatusBarContrast" tools:targetApi="29">false</item>
+    </style>
+
+    <style name="Theme.HandyEvent" parent="Base.Theme.HandyEvent" />
+
+    <!-- Splash screen (Android 12+ system, fallback for older) -->
+    <style name="Theme.HandyEvent.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/surface_0</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_brand</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/surface_1</item>
+        <item name="postSplashScreenTheme">@style/Theme.HandyEvent</item>
+    </style>
+
+    <!-- Card style -->
+    <style name="HandyCard" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/surface_1</item>
+        <item name="cardCornerRadius">18dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeColor">@color/outline_subtle</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="contentPadding">0dp</item>
+    </style>
+
+    <style name="SectionTitle">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+
+    <style name="SectionHint">
+        <item name="android:textColor">@color/text_tertiary</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+    </style>
+
+    <style name="CaptureMetricLabel">
+        <item name="android:textColor">@color/text_tertiary</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <style name="CaptureMetricValue">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">monospace</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
+    <style name="DataBadge">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">26dp</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:textSize">10sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.06</item>
+        <item name="android:background">@drawable/bg_data_badge</item>
+    </style>
+
+    <style name="HandyToolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:layout_height">?attr/actionBarSize</item>
+        <item name="android:background">@drawable/bg_topbar_gradient</item>
+        <item name="titleTextColor">@color/text_primary</item>
+        <item name="subtitleTextColor">@color/text_secondary</item>
+        <item name="navigationIconTint">@color/text_primary</item>
+    </style>
+
+    <style name="ScreenEyebrow">
+        <item name="android:textColor">@color/brand_cyan</item>
+        <item name="android:textSize">10sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.12</item>
+        <item name="android:maxLines">1</item>
+    </style>
+</resources>

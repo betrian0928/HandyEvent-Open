@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Charuco Calibration Pattern (Event Camera)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
+  html, body { width: 100%; height: 100%; background: #000; overflow: hidden; cursor: none; }
+
+  .stage {
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+  }
+
+  #board {
+    max-width: 90vw;
+    max-height: 90vh;
+    image-rendering: pixelated;          /* keep marker bits sharp */
+    image-rendering: crisp-edges;
+    transition: none;
+    box-shadow: 0 0 0 8px #222;
+  }
+
+  #info {
+    position: fixed;
+    top: 10px; left: 10px;
+    color: #555;
+    font-family: monospace;
+    font-size: 12px;
+    pointer-events: none;
+    z-index: 100;
+  }
+  #help {
+    position: fixed;
+    bottom: 10px; left: 10px; right: 10px;
+    color: #555;
+    font-family: monospace;
+    font-size: 11px;
+    text-align: center;
+    pointer-events: none;
+    z-index: 100;
+  }
+</style>
+</head>
+<body>
+  <div id="info"></div>
+  <div class="stage">
+    <img id="board" src="charuco_board.png" alt="Charuco board">
+  </div>
+  <div id="help">
+    F11 全屏 · [ ] 闪烁频率 · -/+ 闪烁深度 · M 切模式(darken/invert) · H 隐藏
+  </div>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    // 默认 8Hz — 慢到 RGB 相机能拍到完整的 bright 半周期（30fps × 33ms vs 62ms 半周期）
+    // 拍纯 event 标定时按 ] 调到 20Hz，stereo 标定时保持 8Hz
+    let freq  = +(params.get('freq')  || 8);
+    let depth = +(params.get('depth') || 15);    // darken 模式的亮度低点（%）
+    let mode  = (params.get('mode') || 'darken'); // 'darken' 推荐 | 'invert' 高对比
+
+    const board = document.getElementById('board');
+    const info  = document.getElementById('info');
+    const help  = document.getElementById('help');
+
+    function updateInfo() {
+      info.textContent = `Charuco 5×7 DICT_4X4_50 | ${freq}Hz | ${mode} | depth ${depth}%`;
+    }
+
+    // ── 闪烁循环 ───────────────────────────────────────────────────────
+    let bright = true;
+    let lastToggle = performance.now();
+
+    function loop(ts) {
+      const halfPeriod = 500 / freq;
+      if (ts - lastToggle >= halfPeriod) {
+        bright = !bright;
+        if (mode === 'darken') {
+          // 推荐：亮度循环。白格子 events 多，黑格子 events 少，
+          // 累积出来"棋盘 + marker 内部纹理"都清晰可见。
+          board.style.filter = bright ? 'brightness(1)' : `brightness(${depth/100})`;
+        } else {
+          // 强对比：颜色反转。事件密度更高但 marker bit 反转可能干扰检测
+          board.style.filter = bright ? 'invert(0)' : 'invert(1)';
+        }
+        lastToggle = ts;
+      }
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+
+    // ── 快捷键 ─────────────────────────────────────────────────────────
+    let infoVisible = true;
+    document.addEventListener('keydown', e => {
+      switch (e.key) {
+        case '[':           freq = Math.max(freq - 2, 5);    updateInfo(); break;
+        case ']':           freq = Math.min(freq + 2, 100);  updateInfo(); break;
+        case '-': case '_': depth = Math.max(depth - 5, 0);  updateInfo(); break;
+        case '+': case '=': depth = Math.min(depth + 5, 60); updateInfo(); break;
+        case 'm': case 'M':
+          mode = (mode === 'darken' ? 'invert' : 'darken');
+          board.style.filter = '';
+          updateInfo();
+          break;
+        case 'h': case 'H':
+          infoVisible = !infoVisible;
+          info.style.display = help.style.display = infoVisible ? '' : 'none';
+          break;
+      }
+    });
+
+    updateInfo();
+  </script>
+</body>
+</html>
